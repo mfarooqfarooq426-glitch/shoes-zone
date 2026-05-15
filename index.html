@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOEZ – Step Up Your Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">SHOE<span>Z</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a href="#" onclick="showPage('collection')" data-page="collection">Collection</a></li>
+    <li><a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a href="#" onclick="showPage('reviews')" data-page="reviews">Reviews</a></li>
+    <li><a href="#" onclick="showPage('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); closeMenu()">Home</a>
+  <a href="#" onclick="showPage('about'); closeMenu()">About</a>
+  <a href="#" onclick="showPage('collection'); closeMenu()">Collection</a>
+  <a href="#" onclick="showPage('gallery'); closeMenu()">Gallery</a>
+  <a href="#" onclick="showPage('reviews'); closeMenu()">Reviews</a>
+  <a href="#" onclick="showPage('contact'); closeMenu()">Contact</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-tag">New Collection 2026</div>
+      <h1>STEP UP<br><span class="orange">YOUR</span><br>STYLE</h1>
+      <p>Discover the perfect blend of comfort, style and performance. Premium footwear for every look.</p>
+      <button class="btn-primary" onclick="showPage('collection')">Explore Collection</button>
+      <div class="hero-dots">
+        <div class="hero-dot active"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-dot"></div>
+      </div>
+    </div>
+    <div class="hero-shoe">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=95&auto=format&fit=crop&fm=webp" alt="Featured Shoe" />
+    </div>
+  </section>
+
+  <!-- Featured Shoes -->
+  <section class="section" style="background: var(--dark);">
+    <div class="container">
+      <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;">
+        <div>
+          <div class="section-title">FEATURED <span>SHOES</span></div>
+          <div class="divider"></div>
+        </div>
+        <button class="btn-outline" onclick="showPage('collection')">View More</button>
+      </div>
+      <div class="grid-4">
+        <div class="shoe-card fade-in">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=95&auto=format&fit=crop" alt="Nike Air Max"></div>
+          <div class="card-body">
+            <div class="card-name">Nike Air Max</div>
+            <div class="card-desc">Comfortable running shoes for everyday.</div>
+            <div class="card-price"><span class="price">$129</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div>
+          </div>
+        </div>
+        <div class="shoe-card fade-in">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=95&auto=format&fit=crop" alt="Adidas Ultraboost"></div>
+          <div class="card-body">
+            <div class="card-name">Adidas Ultraboost</div>
+            <div class="card-desc">Boost your performance and style.</div>
+            <div class="card-price"><span class="price">$149</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div>
+          </div>
+        </div>
+        <div class="shoe-card fade-in">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=95&auto=format&fit=crop" alt="Puma RS-X"></div>
+          <div class="card-body">
+            <div class="card-name">Puma RS-X</div>
+            <div class="card-desc">Stylish, chunky and super comfy.</div>
+            <div class="card-price"><span class="price">$109</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div>
+          </div>
+        </div>
+        <div class="shoe-card fade-in">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=500&q=95&auto=format&fit=crop" alt="Nike Revolution 6"></div>
+          <div class="card-body">
+            <div class="card-name">Nike Revolution 6</div>
+            <div class="card-desc">Lightweight and perfect for daily run.</div>
+            <div class="card-price"><span class="price">$99</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" style="background: var(--black);">
+    <div class="container">
+      <div class="section-header" style="text-align:center;">
+        <div class="section-title" style="display:block;">WHY CHOOSE <span>US</span></div>
+        <div class="divider" style="margin:1rem auto;"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item fade-in">
+          <div class="feature-icon">👟</div>
+          <h4>Comfortable</h4>
+          <p>Designed for all-day comfort and support.</p>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon">✨</div>
+          <h4>Stylish</h4>
+          <p>Trendy designs for every look.</p>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon">🛡️</div>
+          <h4>Durable</h4>
+          <p>High-quality materials built to last.</p>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon">⚡</div>
+          <h4>Modern Design</h4>
+          <p>Always ahead with modern innovation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="section" style="background: var(--dark);">
+    <div class="container">
+      <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;">
+        <div>
+          <div class="section-title">GAL<span>LERY</span></div>
+          <div class="divider"></div>
+        </div>
+        <button class="btn-outline" onclick="showPage('gallery')">View Gallery</button>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=95&auto=format&fit=crop" alt="g1"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=95&auto=format&fit=crop" alt="g2"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=95&auto=format&fit=crop" alt="g3"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&q=95&auto=format&fit=crop" alt="g4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Preview -->
+  <section class="section" style="background: var(--black);">
+    <div class="container">
+      <div class="section-header" style="text-align:center;">
+        <div class="section-title" style="display:block;">CUSTOMER <span>REVIEWS</span></div>
+        <div class="divider" style="margin:1rem auto;"></div>
+      </div>
+      <div class="grid-3">
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=11" alt="Ali Khan"></div>
+            <div><div class="review-name">Ali Khan</div><div class="stars">★★★★★</div></div>
+          </div>
+          <p class="review-text">Amazing quality and very comfortable. Highly recommended!</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=47" alt="Sara Ahmed"></div>
+            <div><div class="review-name">Sara Ahmed</div><div class="stars">★★★★★</div></div>
+          </div>
+          <p class="review-text">Stylish, perfect fitting and great customer service.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=52" alt="Usman Tariq"></div>
+            <div><div class="review-name">Usman Tariq</div><div class="stars">★★★★★</div></div>
+          </div>
+          <p class="review-text">Best shoes I ever have. Good work ShoEZ!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <div class="newsletter-section">
+    <div class="newsletter-text">
+      <h3>NEWS<span style="color:var(--orange)">LETTER</span></h3>
+      <p>Subscribe to get updates on new arrivals and special offers.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email" id="nlEmail" />
+      <button onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">SHOE<span>Z</span></div>
+        <p class="footer-desc">Premium footwear for every occasion. Comfort meets style.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">tw</a>
+          <a class="social-btn" href="#">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About</a></li>
+          <li><a href="#" onclick="showPage('collection')">Collection</a></li>
+          <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+          <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <div class="contact-item">📧 info@shoez.com</div>
+        <div class="contact-item">📞 +92 300 1234567</div>
+        <div class="contact-item">📍 123 Street, Lahore, Pakistan</div>
+      </div>
+      <div class="footer-col">
+        <h5>Follow Us</h5>
+        <p style="font-size:0.85rem;color:var(--gray);line-height:1.7;">Stay connected with us on social media for the latest drops and offers.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="hero-tag">Our Brand</div>
+      <h1>ABOUT<br><span style="color:var(--orange)">US</span></h1>
+      <div class="divider"></div>
+      <p>Get to know more about our brand, story, and the team behind it.</p>
+    </div>
+    <div class="page-hero-shoe">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=95&fit=crop" alt="Shoe" />
+    </div>
+  </div>
+
+  <div class="about-story container" style="padding-top:5rem;padding-bottom:5rem;">
+    <div class="text">
+      <h2>OUR <span style="color:var(--orange)">STORY</span></h2>
+      <div class="divider"></div>
+      <p>ShoEZ was founded with the passion to deliver high-quality, stylish, and comfortable shoes for everyone. Our journey started in 2015 and we are growing strong with the love of our customers. From a small workshop in Lahore to a recognized brand across Pakistan, we have always believed that great footwear changes how you feel.</p>
+    </div>
+    <div class="img-box">
+      <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=95&auto=format&fit=crop" alt="Our Story" />
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--dark);">
+    <div class="container">
+      <div class="section-title">MISSION &amp; <span>VISION</span></div>
+      <div class="divider"></div>
+      <br><br>
+      <div class="mission-grid">
+        <div class="mission-card fade-in">
+          <h4>Our Mission</h4>
+          <p>To provide high-quality footwear that combines comfort, style and durability for everyone across Pakistan and beyond.</p>
+        </div>
+        <div class="mission-card fade-in">
+          <h4>Our Vision</h4>
+          <p>To become a global brand known for quality, innovation and customer satisfaction — making premium footwear accessible to all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--black);">
+    <div class="container">
+      <div class="section-title">OUR <span>TEAM</span></div>
+      <div class="divider"></div>
+      <br><br>
+      <div class="team-grid">
+        <div class="team-card fade-in">
+          <div class="team-avatar"><img src="https://i.pravatar.cc/150?img=12" alt="Hamza Ali"></div>
+          <div class="team-name">Hamza Ali</div>
+          <div class="team-role">CEO & Founder</div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-avatar"><img src="https://i.pravatar.cc/150?img=47" alt="Ayesha Khan"></div>
+          <div class="team-name">Ayesha Khan</div>
+          <div class="team-role">Marketing Head</div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-avatar"><img src="https://i.pravatar.cc/150?img=53" alt="Usman Shah"></div>
+          <div class="team-name">Usman Shah</div>
+          <div class="team-role">Product Designer</div>
+        </div>
+        <div class="team-card fade-in">
+          <div class="team-avatar"><img src="https://i.pravatar.cc/150?img=60" alt="Zain Raza"></div>
+          <div class="team-name">Zain Raza</div>
+          <div class="team-role">Sales Manager</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="newsletter-section">
+    <div class="newsletter-text">
+      <h3>NEWS<span style="color:var(--orange)">LETTER</span></h3>
+      <p>Subscribe for updates on new arrivals and special offers.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email" />
+      <button onclick="showToast('Subscribed! ✓')">Subscribe</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo">SHOE<span>Z</span></div><p class="footer-desc">Premium footwear for every occasion.</p></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item">📧 info@shoez.com</div><div class="contact-item">📞 +92 300 1234567</div></div>
+      <div class="footer-col"><h5>Follow Us</h5><div class="social-links"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a><a class="social-btn" href="#">tw</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     COLLECTION PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-collection">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="hero-tag">Exclusive Range</div>
+      <h1>OUR<br><span style="color:var(--orange)">COLLECTION</span></h1>
+      <div class="divider"></div>
+      <p>Explore our exclusive range of shoes across all categories.</p>
+    </div>
+    <div class="page-hero-shoe">
+      <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=95&auto=format&fit=crop" alt="Shoe" />
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--black);">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCollection('all', this)">🏃 Sports Shoes</button>
+        <button class="filter-tab" onclick="filterCollection('casual', this)">👟 Casual Shoes</button>
+        <button class="filter-tab" onclick="filterCollection('running', this)">🔥 Running Shoes</button>
+        <button class="filter-tab" onclick="filterCollection('sneakers', this)">👾 Sneakers</button>
+      </div>
+
+      <div class="grid-4" id="collectionGrid">
+        <div class="shoe-card fade-in" data-cat="all">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=95&auto=format&fit=crop" alt="Nike Air Max"></div>
+          <div class="card-body"><div class="card-name">Nike Air Max</div><div class="card-desc">Comfortable & Stylish</div><div class="card-price"><span class="price">$129</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="all">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=95&auto=format&fit=crop" alt="Adidas Ultraboost"></div>
+          <div class="card-body"><div class="card-name">Adidas Ultraboost</div><div class="card-desc">Boost Performance</div><div class="card-price"><span class="price">$149</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="casual">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=95&auto=format&fit=crop" alt="Puma RS-X"></div>
+          <div class="card-body"><div class="card-name">Puma RS-X</div><div class="card-desc">Trendy & Comfortable</div><div class="card-price"><span class="price">$109</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="running">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=500&q=95&auto=format&fit=crop" alt="Nike Revolution 6"></div>
+          <div class="card-body"><div class="card-name">Nike Revolution 6</div><div class="card-desc">Lightweight Run</div><div class="card-price"><span class="price">$99</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="sneakers">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=95&auto=format&fit=crop" alt="New Balance 574"></div>
+          <div class="card-body"><div class="card-name">New Balance 574</div><div class="card-desc">Classic & Stylish</div><div class="card-price"><span class="price">$119</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="casual">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&q=95&auto=format&fit=crop" alt="Reebok Floatride"></div>
+          <div class="card-body"><div class="card-name">Reebok Floatride</div><div class="card-desc">Ultimate Comfort</div><div class="card-price"><span class="price">$135</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="running">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&q=95&auto=format&fit=crop" alt="Asics Gel-Kayano"></div>
+          <div class="card-body"><div class="card-name">Asics Gel-Kayano</div><div class="card-desc">Maximum Support</div><div class="card-price"><span class="price">$159</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+        <div class="shoe-card fade-in" data-cat="sneakers">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&q=95&auto=format&fit=crop" alt="Converse Chuck 70"></div>
+          <div class="card-body"><div class="card-name">Converse Chuck 70</div><div class="card-desc">Timeless Style</div><div class="card-price"><span class="price">$89</span><button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.7rem;" onclick="showToast('Added to cart!')">Add</button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo">SHOE<span>Z</span></div><p class="footer-desc">Premium footwear for every occasion.</p></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item">📧 info@shoez.com</div><div class="contact-item">📞 +92 300 1234567</div></div>
+      <div class="footer-col"><h5>Follow Us</h5><div class="social-links"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     GALLERY PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="hero-tag">Latest Shots</div>
+      <h1>OUR<br><span style="color:var(--orange)">GALLERY</span></h1>
+      <div class="divider"></div>
+      <p>Check out our latest shoe collection gallery.</p>
+    </div>
+    <div class="page-hero-shoe">
+      <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=95&auto=format&fit=crop" alt="Shoe" />
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--black);">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-tab active">All</button>
+        <button class="filter-tab">Sports</button>
+        <button class="filter-tab">Casual</button>
+        <button class="filter-tab">Running</button>
+        <button class="filter-tab">Sneakers</button>
+      </div>
+      <div class="gallery-masonry">
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=95&auto=format&fit=crop" alt="g1"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=95&auto=format&fit=crop" alt="g2"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=95&auto=format&fit=crop" alt="g3"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=500&q=95&auto=format&fit=crop" alt="g4"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=95&auto=format&fit=crop" alt="g5"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&q=95&auto=format&fit=crop" alt="g6"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&q=95&auto=format&fit=crop" alt="g7"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&q=95&auto=format&fit=crop" alt="g8"></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=95&auto=format&fit=crop" alt="g9"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo">SHOE<span>Z</span></div><p class="footer-desc">Premium footwear for every occasion.</p></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item">📧 info@shoez.com</div></div>
+      <div class="footer-col"><h5>Follow Us</h5><div class="social-links"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">tw</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     REVIEWS PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-reviews">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="hero-tag">What Customers Say</div>
+      <h1>CUSTOMER<br><span style="color:var(--orange)">REVIEWS</span></h1>
+      <div class="divider"></div>
+      <p>Honest feedback from our valued customers across Pakistan.</p>
+    </div>
+    <div class="page-hero-shoe">
+      <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=600&q=95&auto=format&fit=crop" alt="Shoe" />
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--black);">
+    <div class="container">
+      <!-- Rating Overview -->
+      <div class="rating-overview fade-in">
+        <div class="big-rating">
+          <div class="num">4.8</div>
+          <div class="stars-big">★★★★★</div>
+          <div class="count">Based on 290+ reviews</div>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-row"><span class="label">5</span><div class="rating-bar-wrap"><div class="rating-bar" style="width:85%"></div></div><span class="pct">85%</span></div>
+          <div class="rating-row"><span class="label">4</span><div class="rating-bar-wrap"><div class="rating-bar" style="width:10%"></div></div><span class="pct">10%</span></div>
+          <div class="rating-row"><span class="label">3</span><div class="rating-bar-wrap"><div class="rating-bar" style="width:3%"></div></div><span class="pct">3%</span></div>
+          <div class="rating-row"><span class="label">2</span><div class="rating-bar-wrap"><div class="rating-bar" style="width:1%"></div></div><span class="pct">1%</span></div>
+          <div class="rating-row"><span class="label">1</span><div class="rating-bar-wrap"><div class="rating-bar" style="width:1%"></div></div><span class="pct">1%</span></div>
+        </div>
+      </div>
+
+      <!-- Reviews Grid -->
+      <div class="grid-3" style="margin-bottom:4rem;">
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=11" alt="Bilal Ahmed"></div>
+            <div><div class="review-name">Bilal Ahmed</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Excellent quality and super comfortable. Will buy again! The packaging was also very neat.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=48" alt="Hira Noor"></div>
+            <div><div class="review-name">Hira Noor</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Stylish and best fitting shoes. Highly recommended for anyone looking for quality footwear!</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=54" alt="Fahad Khan"></div>
+            <div><div class="review-name">Fahad Khan</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Amazing experience from order to delivery. 5 stars all the way, will order again soon!</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=12" alt="Ali Khan"></div>
+            <div><div class="review-name">Ali Khan</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Amazing quality and very comfortable. Highly recommended! Best shoes for daily use.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=47" alt="Sara Ahmed"></div>
+            <div><div class="review-name">Sara Ahmed</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Stylish, perfect fitting and great customer service throughout the whole process.</p>
+        </div>
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar"><img src="https://i.pravatar.cc/100?img=52" alt="Usman Tariq"></div>
+            <div><div class="review-name">Usman Tariq</div><div class="stars">★★★★★</div><div style="font-size:0.7rem;color:var(--gray);">Verified Buyer</div></div>
+          </div>
+          <p class="review-text">Best shoes I ever have. Good work ShoEZ! Keep it up. Will recommend to all friends.</p>
+        </div>
+      </div>
+
+      <!-- Video Reviews -->
+      <div class="section-title">VIDEO <span>REVIEWS</span></div>
+      <div class="divider" style="margin-bottom:2rem;"></div>
+      <div class="video-grid">
+        <div class="video-card fade-in">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=95&auto=format&fit=crop" alt="video1">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info"><h4>Nike Air Max Review</h4><p>by Bilal Ahmed</p></div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500&q=95&auto=format&fit=crop" alt="video2">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info"><h4>Unboxing ShoEZ Package</h4><p>by Hira Noor</p></div>
+        </div>
+        <div class="video-card fade-in">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=95&auto=format&fit=crop" alt="video3">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="video-info"><h4>Puma RS-X Honest Review</h4><p>by Sara Ahmed</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo">SHOE<span>Z</span></div><p class="footer-desc">Premium footwear for every occasion.</p></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><div class="contact-item">📧 info@shoez.com</div></div>
+      <div class="footer-col"><h5>Follow Us</h5><div class="social-links"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">tw</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="hero-tag">Get In Touch</div>
+      <h1>CONTACT<br><span style="color:var(--orange)">US</span></h1>
+      <div class="divider"></div>
+      <p>We would love to hear from you. Reach out any time!</p>
+    </div>
+    <div class="page-hero-shoe">
+      <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=95&auto=format&fit=crop" alt="Shoe" />
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--black);">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-wrap fade-in">
+          <h3>SEND <span style="color:var(--orange)">MESSAGE</span></h3>
+          <p>Fill in the form below and we'll get back to you shortly.</p>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" id="cName" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" id="cEmail" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Your message..." id="cMsg"></textarea>
+          </div>
+          <button class="btn-primary" onclick="sendContact()">Send Message</button>
+        </div>
+
+        <div class="fade-in">
+          <div class="contact-info-wrap">
+            <h3>GET IN <span style="color:var(--orange)">TOUCH</span></h3>
+            <div class="contact-info-item">
+              <div class="contact-icon">📧</div>
+              <div>
+                <h5>Email</h5>
+                <p>info@shoez.com</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h5>Phone</h5>
+                <p>+92 300 1234567</p>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h5>Address</h5>
+                <p>123 Street, Lahore, Pakistan</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:2rem;">
+            <h4 style="font-family:var(--font-condensed);font-size:0.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;">Follow Us</h4>
+            <div class="social-links">
+              <a class="social-btn" href="#">f</a>
+              <a class="social-btn" href="#">in</a>
+              <a class="social-btn" href="#">tw</a>
+              <a class="social-btn" href="#">yt</a>
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-pin">
+              <span>📍</span>
+              <p>123 Street, Lahore, Pakistan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo">SHOE<span>Z</span></div><p class="footer-desc">Premium footwear for every occasion.</p></div>
+      <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('collection')">Collection</a></li><li><a href="#" onclick="showPage('reviews')">Reviews</a></li></ul></div>
+      <div class="footer-col"><h5>Contact Info</h5><div class="contact-item">📧 info@shoez.com</div><div class="contact-item">📞 +92 300 1234567</div><div class="contact-item">📍 123 Street, Lahore, Pakistan</div></div>
+      <div class="footer-col"><h5>Follow Us</h5><div class="social-links"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a><a class="social-btn" href="#">tw</a><a class="social-btn" href="#">yt</a></div></div>
+    </div>
+    <div class="footer-bottom">© 2026 ShoEZ. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
